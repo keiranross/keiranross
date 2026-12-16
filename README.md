@@ -11,7 +11,7 @@
 I make mods for **GTA VI** on [VISE](https://github.com/letilav0/VISE), the open script extender: small Luau scripts that change one thing and do it well, plus fixes and features for VISE itself.
 
 - 🚨 **Now building** viDuty, a full police mod: traffic stops, pursuits, backup, K9 and Dispatch calls
-- 🔦 **Out now** Lightbar and No Filter (below), one Luau script each
+- 🔦 **Out now** Lightbar, No Filter and Sorry Officer! (below), one Luau script each
 - 🧩 **Upstream** pull requests to VISE: game UI, natives and fixes the mods need
 - 🛠️ **Toolbox** Luau, C++, Python, Ghidra and Blender
 
@@ -30,6 +30,13 @@ I make mods for **GTA VI** on [VISE](https://github.com/letilav0/VISE), the open
   &nbsp;&nbsp;
   <a href="https://github.com/keiranross/nofilter/releases/latest"><img alt="No Filter release" src="https://img.shields.io/github/v/release/keiranross/nofilter?style=flat-square&label=no%20filter&labelColor=0C0C0D&color=FF4FB0"></a>
   <a href="https://github.com/keiranross/nofilter/releases"><img alt="No Filter downloads" src="https://img.shields.io/github/downloads/keiranross/nofilter/total?style=flat-square&label=downloads&labelColor=0C0C0D&color=2B2B30"></a>
+</p>
+
+<a href="https://github.com/keiranross/SorryOfficer"><img src="assets/card-sorryofficer.svg" width="98.5%" alt="Sorry Officer!: police pull you over for speeding and red lights"></a>
+
+<p>
+  <a href="https://github.com/keiranross/SorryOfficer/releases/latest"><img alt="Sorry Officer! release" src="https://img.shields.io/github/v/release/keiranross/SorryOfficer?style=flat-square&label=sorry%20officer!&labelColor=0C0C0D&color=FFB81C"></a>
+  <a href="https://github.com/keiranross/SorryOfficer/releases"><img alt="Sorry Officer! downloads" src="https://img.shields.io/github/downloads/keiranross/SorryOfficer/total?style=flat-square&label=downloads&labelColor=0C0C0D&color=2B2B30"></a>
 </p>
 
 <a href="https://keiranross.com"><img src="assets/card-viduty.svg" width="98.5%" alt="viDuty: a police mod for GTA VI, in development"></a>

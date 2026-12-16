@@ -278,6 +278,24 @@ def banner(w=1600, h=460):
 CARD_W, CARD_H = 800, 400
 
 
+# Sorry Officer!: the C and "!" it needs, and a traffic-amber finish for OFFICER!.
+def h_C(x, w=86.0):
+    return poly([(x, -C, R), (x + w, -C, 0), (x + w, -(C - H), 0), (x + W, -(C - H), r), (x + W, -H, r),
+                 (x + w, -H, 0), (x + w, 0, 0), (x, 0, R)])
+
+
+def h_bang(x):
+    return (poly([(x, -C, 0), (x + W, -C, 0), (x + W, -(H + 17), 0), (x, -(H + 17), 0)]) + " " +
+            poly([(x, -H, 0), (x + W, -H, 0), (x + W, 0, 0), (x, 0, 0)]))
+
+
+HEAVY["C"] = (h_C, 86)
+HEAVY["!"] = (h_bang, W)
+AMBER = "#FFB81C"
+FINISH["amber"] = {"face": (("0", "#FFE9A8"), ("0.3", "#FFCB45"), ("0.62", "#F5A80F"), ("0.88", "#D88A00"),
+                            ("1", "#E99B0A")), "hi": ("#FFF3CC", 0.9), "edge": "#7A4A00"}
+
+
 def card_frame(w, h, pfx):
     defs = ('<clipPath id="%s-frame"><rect width="%d" height="%d" rx="26"/></clipPath>' % (pfx, w, h) +
             '<linearGradient id="%s-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#151517"/>'
@@ -418,6 +436,40 @@ def card_viduty(w=1640, h=400):
     return svg(w, h, defs, "\n".join(body), "viDuty: a police mod for GTA VI, in development")
 
 
+def card_sorryofficer(w=1640, h=400):
+    pfx = "so"
+    fd, under, over = card_frame(w, h, pfx)
+    # The title on the right, big, white SORRY and amber OFFICER! with a soft amber glow behind, as on its own page.
+    s = 0.62
+    d1, w1 = heavy("SORRY")
+    d2, w2 = heavy("OFFICER!")
+    gap = 52
+    total = s * (w1 + gap + w2 + SLANT * C)
+    tx = w - 70 - total
+    base = h / 2 + s * C / 2 + 4
+    c1, sorry = finished(d1, "so-sorry", "silver")
+    c2, officer = finished(d2, "so-officer", "amber")
+    mark = placed(tx, base, s, sorry) + placed(tx + s * (w1 + gap), base, s, officer)
+    back = (glow("so-amber", AMBER, 0.22) +
+            '<radialGradient id="so-halo"><stop offset="0" stop-color="#000" stop-opacity="0.5"/>'
+            '<stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>')
+    light_ = ('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#so-amber)"/>'
+              '<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#so-halo)"/>'
+              % (f(tx + total * 0.62), f(h / 2), f(total * 0.75), f(h * 0.75),
+                 f(tx + total / 2), f(h / 2), f(total * 0.6), f(h * 0.3)))
+    head = ('<text x="56" y="92" fill="%s" font-family="%s" font-size="20" font-weight="700" letter-spacing="4">'
+            'OUT NOW</text>' % (AMBER, FONT))
+    big = ('<text x="54" y="150" fill="#F2F3F5" font-family="%s" font-size="44" font-weight="700">'
+           'Get pulled over</text>' % FONT)
+    text = text_lines(56, 204, ["Police stop you for speeding and red lights:",
+                                "pull over for a ticket, or drive off and",
+                                "be wanted. Plus more police on the road."], size=25)
+    tags = pills(60, 318, [("v1.0.0", True), ("LUAU", False), ("VISE", False)])
+    defs = base_defs() + fd + c1 + c2 + back
+    body = [under, light_, mark, head, big, text, tags, over]
+    return svg(w, h, defs, chr(10).join(body), "Sorry Officer!: police pull you over for speeding and red lights")
+
+
 def divider(w=1600, h=24):
     # Short leaning bars in the middle, a hairline either side.
     bw, gap, n = 30, 12, 7
@@ -451,6 +503,7 @@ def main():
     write(OUT + "/card-lightbar.svg", card_lightbar())
     write(OUT + "/card-nofilter.svg", card_nofilter())
     write(OUT + "/card-viduty.svg", card_viduty())
+    write(OUT + "/card-sorryofficer.svg", card_sorryofficer())
     write(OUT + "/divider.svg", divider())
     print("ok")
 
