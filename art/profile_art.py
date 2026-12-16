@@ -1,0 +1,450 @@
+"""Art for the GitHub profile README (github.com/keiranross): the header banner, the project cards and a divider.
+All lettering is drawn as paths with the heavy italic letters of the viDuty logo (13 degree lean), so the SVGs need
+no font; the small print on the cards is <text> in Bahnschrift with plain fallbacks.
+Run:  py -I art/profile_art.py   -> SVGs in assets/.  Needs the viDuty and Lightbar branding scripts on this PC.
+"""
+import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__)).replace("\\", "/")
+OUT = os.path.dirname(HERE) + "/assets"
+sys.path.insert(0, "E:/Projects/police-mod/branding/source")
+sys.path.insert(0, "E:/Projects/lightbar/branding")
+import viduty_logo as vl  # noqa: E402
+from viduty_logo import C, W, H, R, r, G, SKEW, SLANT, EDGE, BEVEL, FINISH, f, poly, down, face_grad  # noqa: E402
+import lightbar_logo as lb  # noqa: E402
+
+PINK = "#FF4FB0"
+INK = "#0C0C0D"
+FONT = "Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', Arial, sans-serif"
+
+# ---------------------------------------------------------------- heavy letters (cap height 100, baseline 0)
+
+
+def h_E(x, w=82.0):
+    a, b = -(50 + H / 2), -(50 - H / 2)
+    return poly([(x, -C, R), (x + w, -C, 0), (x + w, -(C - H), 0), (x + W, -(C - H), r), (x + W, a, 0),
+                 (x + w - 10, a, 0), (x + w - 10, b, 0), (x + W, b, 0), (x + W, -H, r), (x + w, -H, 0), (x + w, 0, 0),
+                 (x, 0, R)])
+
+
+def h_F(x, w=80.0):
+    a, b = -(50 + H / 2), -(50 - H / 2)
+    return poly([(x, 0, 0), (x, -C, R), (x + w, -C, 0), (x + w, -(C - H), 0), (x + W, -(C - H), r), (x + W, a, 0),
+                 (x + w - 10, a, 0), (x + w - 10, b, 0), (x + W, b, 0), (x + W, 0, 0)])
+
+
+def h_N(x, w=92.0, j=10.0):
+    q = C - 22
+    return poly([(x, 0, 0), (x, -C, 0), (x + W + j, -C, 0), (x + w - W, -C + q, 0), (x + w - W, -C, 0), (x + w, -C, 0),
+                 (x + w, 0, 0), (x + w - W - j, 0, 0), (x + W, -q, 0), (x + W, 0, 0)])
+
+
+def h_O(x, w=92.0):
+    return (poly([(x, -C, R), (x + w, -C, R), (x + w, 0, R), (x, 0, R)]) + " " +
+            poly([(x + W, -(C - H), r), (x + w - W, -(C - H), r), (x + w - W, -H, r), (x + W, -H, r)]))
+
+
+def h_S(x, w=88.0):
+    m1, m2 = 50 + H / 2, 50 - H / 2
+    return poly([(x + w, -C, 0), (x, -C, R), (x, -m2, R * 0.75), (x + w - W, -m2, r), (x + w - W, -H, r), (x, -H, 0),
+                 (x, 0, 0), (x + w, 0, R), (x + w, -m1, R * 0.75), (x + W, -m1, r), (x + W, -(C - H), r),
+                 (x + w, -(C - H), 0)])
+
+
+def h_K(x, w=92.0):
+    return poly([(x, 0, 0), (x, -C, 0), (x + W, -C, 0), (x + W, -60, 0), (x + w - 34, -C, 0), (x + w, -C, 0),
+                 (x + W + 30, -51, 0), (x + w, 0, 0), (x + w - 33, 0, 0), (x + W + 8, -38, 0), (x + W, -31, 0),
+                 (x + W, 0, 0)])
+
+
+def h_v(x):
+    st = vl.STYLES["caps"]
+    return vl.letter_v(x, st["h"], st["w"], st["wd"], st["bw"], st["rb"], st["rc"])
+
+
+def h_i(x):
+    return vl.letter_i(x, vl.STYLES["caps"]["h"], vl.STYLES["caps"]["dot"])
+
+
+def h_dot(x):
+    return poly([(x, -H - 3, 0), (x + W, -H - 3, 0), (x + W, 0, 0), (x, 0, 0)])
+
+
+HEAVY = {  # letter: (draw(x), advance)
+    "K": (h_K, 92), "E": (h_E, 82), "I": (lb.letter_I, W), "R": (lb.letter_R, 92), "A": (lb.letter_A, 92),
+    "N": (h_N, 92), "O": (h_O, 92), "S": (h_S, 88), "F": (h_F, 80), "L": (lb.letter_L, 78), "G": (lb.letter_G, 92),
+    "H": (lb.letter_H, 92), "T": (vl.letter_T, 86), "B": (lb.letter_B, 92), "D": (vl.letter_D, 92),
+    "U": (vl.letter_U, 90), "Y": (vl.letter_Y, 90), "v": (h_v, 92), "i": (h_i, W), ".": (h_dot, W),
+}
+SPACE = 44.0
+
+
+def heavy(text):
+    """(path, width) of a line in the heavy letters."""
+    x, parts = 0.0, []
+    for ch in text:
+        if ch == " ":
+            x += SPACE - G
+            continue
+        fn, adv = HEAVY[ch]
+        parts.append(fn(x))
+        x += adv + G
+    return " ".join(parts), x - G
+
+
+# ---------------------------------------------------------------- the lighter cut, for short lines
+
+SUB = vl.SUB
+
+
+def l_glyph(ch, x):
+    sw, bh, ro, ri = SUB["sw"], SUB["bh"], SUB["ro"], SUB["ri"]
+    if ch == "T":
+        w = 72.0
+        c = x + w / 2
+        return poly([(x, -C, 0), (x + w, -C, 0), (x + w, -(C - bh), 0), (c + sw / 2, -(C - bh), 0), (c + sw / 2, 0, 0),
+                     (c - sw / 2, 0, 0), (c - sw / 2, -(C - bh), 0), (x, -(C - bh), 0)]), w
+    if ch == "A":
+        w = 78.0
+        return (poly([(x, 0, 0), (x, -C, ro), (x + w, -C, ro), (x + w, 0, 0), (x + w - sw, 0, 0), (x + w - sw, -38, 0),
+                      (x + sw, -38, 0), (x + sw, 0, 0)]) + " " +
+                poly([(x + sw, -(C - bh), ri), (x + w - sw, -(C - bh), ri), (x + w - sw, -38 - bh, 0),
+                      (x + sw, -38 - bh, 0)])), w
+    if ch == "V":
+        w = 80.0
+        return vl.letter_v(x, C, w, 22, 24, 0, 0), w
+    if ch == "D":
+        w = 78.0
+        return (poly([(x, 0, 0), (x, -C, 0), (x + w, -C, ro), (x + w, 0, ro)]) + " " +
+                poly([(x + sw, -(C - bh), 0), (x + w - sw, -(C - bh), ri), (x + w - sw, -bh, ri), (x + sw, -bh, 0)])), w
+    if ch == "E":
+        w = 68.0
+        a, b = -(50 + bh / 2), -(50 - bh / 2)
+        return poly([(x, -C, ro), (x + w, -C, 0), (x + w, -(C - bh), 0), (x + sw, -(C - bh), ri), (x + sw, a, 0),
+                     (x + w - 8, a, 0), (x + w - 8, b, 0), (x + sw, b, 0), (x + sw, -bh, ri), (x + w, -bh, 0),
+                     (x + w, 0, 0), (x, 0, ro)]), w
+    return vl.sub_glyph(ch, x)
+
+
+def light(text):
+    x, parts = 0.0, []
+    for ch in text:
+        if ch == " ":
+            x += SUB["space"] + 14 - SUB["gap"]
+            continue
+        if ch == "/":
+            # a leaning slash as a separator: a thin bar, leaned further than the letters
+            parts.append(poly([(x + 18, 0, 0), (x + 18 + SUB["sw"] * 0.8, 0, 0), (x + 46 + SUB["sw"] * 0.8, -C, 0),
+                               (x + 46, -C, 0)]))
+            x += 64 + SUB["gap"]
+            continue
+        d, w = l_glyph(ch, x)
+        parts.append(d)
+        x += w + SUB["gap"]
+    return " ".join(parts), x - SUB["gap"]
+
+
+# ---------------------------------------------------------------- shared pieces
+
+
+def finished(d, clip_id, finish):
+    """A word with the logo finish: 3D edge, top highlight, metallic face (as viduty_logo.word, own clip id)."""
+    fi = FINISH[finish]
+    return ('<clipPath id="%s"><path fill-rule="evenodd" clip-rule="evenodd" d="%s"/></clipPath>' % (clip_id, d),
+            '<path fill="%s" fill-rule="evenodd" transform="%s" d="%s"/>' % (fi["edge"], down(EDGE), d) +
+            '<g clip-path="url(#%s)"><path fill="%s" opacity="%s" fill-rule="evenodd" d="%s"/>'
+            '<path fill="url(#g-%s)" fill-rule="evenodd" transform="%s" d="%s"/></g>'
+            % (clip_id, fi["hi"][0], f(fi["hi"][1]), d, finish, down(BEVEL), d))
+
+
+def placed(tx, ty, s, inner, shadow=True):
+    tr = "translate(%s %s) scale(%s) skewX(-%s)" % (f(tx), f(ty), f(s), f(SKEW))
+    g = '<g transform="%s">%s</g>' % (tr, inner)
+    return '<g filter="url(#f-shadow)">%s</g>' % g if shadow else g
+
+
+def base_defs():
+    return "".join([face_grad(k) for k in FINISH] + [
+        '<filter id="f-shadow" x="-10%" y="-40%" width="120%" height="190%">'
+        '<feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity="0.65"/></filter>',
+        '<filter id="f-grain" x="0" y="0" width="100%" height="100%">'
+        '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/>'
+        '<feColorMatrix type="saturate" values="0"/>'
+        '<feComponentTransfer><feFuncA type="table" tableValues="0 0.06"/></feComponentTransfer></filter>',
+        '<filter id="f-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>',
+    ])
+
+
+def glow(id_, colour, peak):
+    return ('<radialGradient id="%s"><stop offset="0" stop-color="%s" stop-opacity="%s"/>'
+            '<stop offset="0.5" stop-color="%s" stop-opacity="%s"/><stop offset="1" stop-color="%s" stop-opacity="0"/>'
+            '</radialGradient>' % (id_, colour, f(peak), colour, f(peak * 0.38), colour))
+
+
+def stripes(x0, y0, y1, n, width, gap, colour, fade=True, id_=None):
+    """n parallel bars leaning like the letters, bottom-left corner of the first at (x0, y1)."""
+    out = []
+    lean = SLANT * (y1 - y0)
+    for k in range(n):
+        a = x0 + k * (width + gap)
+        op = (1.0 - k / (n + 0.5)) if fade else 1.0
+        out.append('<path fill="%s" opacity="%s" d="M%s,%s L%s,%s L%s,%s L%s,%s Z"/>'
+                   % (colour, f(op), f(a), f(y1), f(a + width), f(y1), f(a + width + lean), f(y0), f(a + lean), f(y0)))
+    return "".join(out)
+
+
+def svg(w, h, defs, body, title):
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img">'
+            '<title>%s</title>\n<defs>%s</defs>\n%s\n</svg>\n' % (w, h, w, h, title, defs, body))
+
+
+# ---------------------------------------------------------------- banner
+
+
+def banner(w=1600, h=460):
+    d1, w1 = heavy("KEIRAN")
+    d2, w2 = heavy("ROSS")
+    s = 1.02
+    x2 = w1 + SPACE
+    left, base = 112.0, 296.0
+    c1, b1 = finished(d1, "c-first", "pink")
+    c2, b2 = finished(d2, "c-last", "silver")
+    # ROSS sits after KEIRAN: shift its path by x2 with a group.
+    word = b1 + '<g transform="translate(%s 0)">%s</g>' % (f(x2), b2)
+    clips = c1 + c2   # each clip is in its word's own units (ROSS is shifted by a group around it)
+    name = placed(left, base, s, word)
+    name_r = left + s * (x2 + w2 + SLANT * C)
+
+    # Sheen: a soft band of light that sweeps across the name every 7 s (a still viewer shows no band).
+    sheen_defs = ('<linearGradient id="g-sheen" gradientUnits="userSpaceOnUse" x1="-300" y1="0" x2="0" y2="0">'
+                  '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" '
+                  'stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>'
+                  '<animateTransform attributeName="gradientTransform" type="translate" values="0 0;%s 0;%s 0" '
+                  'keyTimes="0;0.35;1" dur="7s" repeatCount="indefinite"/></linearGradient>'
+                  % (f(x2 + w2 + 700), f(x2 + w2 + 700)))
+    # On ROSS the sheen's gradient is shifted back by x2 so one band runs across both words.
+    sheen = ('<g clip-path="url(#c-first)"><path fill="url(#g-sheen)" fill-rule="evenodd" d="%s"/></g>'
+             '<g transform="translate(%s 0)"><g clip-path="url(#c-last)"><g transform="translate(%s 0)">'
+             '<path fill="url(#g-sheen)" fill-rule="evenodd" transform="translate(%s 0)" d="%s"/></g></g></g>'
+             % (d1, f(x2), f(-x2), f(x2), d2))
+    name_sheen = placed(left, base, s, sheen, shadow=False)
+
+    defs = base_defs() + clips + sheen_defs + (
+        '<linearGradient id="g-base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111113"/>'
+        '<stop offset="0.55" stop-color="%s"/><stop offset="1" stop-color="#160912"/></linearGradient>' % INK +
+        glow("glow-pink", PINK, 0.34) + glow("glow-hot", PINK, 0.55) +
+        '<radialGradient id="g-vig" cx="0.5" cy="0.5" r="0.78"><stop offset="0.62" stop-color="#000" stop-opacity="0"/>'
+        '<stop offset="1" stop-color="#000" stop-opacity="0.7"/></radialGradient>'
+        '<linearGradient id="g-stripe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="%s" stop-opacity="0"/>'
+        '<stop offset="0.35" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient>' % (PINK, PINK, PINK) +
+        '<clipPath id="c-frame"><rect width="%d" height="%d" rx="22"/></clipPath>' % (w, h))
+
+    # Right side: a livery of leaning bars in pink, the lead one silver, with a hot glow at their foot.
+    sx = max(name_r + 90, w - 400)
+    bars = (stripes(sx, -10, h + 10, 1, 26, 0, "url(#g-silver)", fade=False) +
+            stripes(sx + 26 + 22, -10, h + 10, 5, 46, 20, "url(#g-stripe)"))
+    tag = ('<g transform="translate(%s %s) skewX(-%s)"><rect width="196" height="34" rx="6" fill="%s"/>'
+           '<text x="98" y="23.5" text-anchor="middle" fill="%s" font-family="%s" font-size="17" font-weight="700" '
+           'letter-spacing="2.5">@KEIRANROSS</text></g>' % (f(left + 32), f(base - s * C - 66), f(SKEW), PINK, INK, FONT))
+
+    body = ['<g clip-path="url(#c-frame)">',
+            '<rect width="%d" height="%d" fill="url(#g-base)"/>' % (w, h),
+            '<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#glow-pink)"/>' % (f(w * 0.86), f(h * 1.05), f(w * 0.42), f(h * 0.9)),
+            '<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#glow-pink)" opacity="0.55"/>' % (f(left + 200), f(-h * 0.25), f(w * 0.35), f(h * 0.6)),
+            bars,
+            '<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#glow-hot)"/>' % (f(sx + 220), f(h + 30), f(300), f(110)),
+            '<rect width="%d" height="%d" fill="url(#g-vig)"/>' % (w, h),
+            '<rect width="%d" height="%d" filter="url(#f-grain)"/>' % (w, h),
+            tag, name, name_sheen,
+            '</g>',
+            '<rect x="1" y="1" width="%d" height="%d" rx="21" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2"/>'
+            % (w - 2, h - 2)]
+    return svg(w, h, defs, "\n".join(body), "Keiran Ross: GTA VI mods on VISE")
+
+
+# ---------------------------------------------------------------- project cards
+
+CARD_W, CARD_H = 800, 400
+
+
+def card_frame(w, h, pfx):
+    defs = ('<clipPath id="%s-frame"><rect width="%d" height="%d" rx="26"/></clipPath>' % (pfx, w, h) +
+            '<linearGradient id="%s-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#151517"/>'
+            '<stop offset="1" stop-color="%s"/></linearGradient>' % (pfx, INK))
+    under = ('<g clip-path="url(#%s-frame)"><rect width="%d" height="%d" fill="url(#%s-bg)"/>' % (pfx, w, h, pfx))
+    over = ('<rect width="%d" height="%d" filter="url(#f-grain)"/></g>'
+            '<rect x="1" y="1" width="%d" height="%d" rx="25" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" '
+            'stroke-width="2"/>' % (w, h, w - 2, h - 2))
+    return defs, under, over
+
+
+def text_lines(x, y, lines, size=25, colour="#B7BBC4", lh=35):
+    out = ['<text x="%s" y="%s" fill="%s" font-family="%s" font-size="%d">' % (f(x), f(y), colour, FONT, size)]
+    for k, ln in enumerate(lines):
+        out.append('<tspan x="%s" dy="%s">%s</tspan>' % (f(x), "0" if k == 0 else str(lh), ln))
+    out.append('</text>')
+    return "".join(out)
+
+
+def pills(x, y, items):
+    """Small leaning tags; items = [(label, filled)]."""
+    out, cx = [], x
+    for label, filled in items:
+        wpx = 22 + len(label) * 12.2
+        out.append('<g transform="translate(%s %s) skewX(-%s)"><rect width="%s" height="34" rx="6" fill="%s" %s/>'
+                   '<text x="%s" y="23.5" text-anchor="middle" fill="%s" font-family="%s" font-size="17" '
+                   'font-weight="700" letter-spacing="1.5">%s</text></g>'
+                   % (f(cx), f(y), f(SKEW), f(wpx), PINK if filled else "none",
+                      "" if filled else 'stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2"',
+                      f(wpx / 2), INK if filled else "#D9DCE2", FONT, label))
+        cx += wpx + 14
+    return "".join(out)
+
+
+def title(text, x, base, s, pfx, finish="silver", parts=None):
+    """A card title in the heavy letters; parts = [(text, finish)] to mix finishes (e.g. pink vi + silver DUTY)."""
+    parts = parts or [(text, finish)]
+    clips, inner, cx = "", "", 0.0
+    for k, (t, fin) in enumerate(parts):
+        d, wd = heavy(t)
+        c, b = finished(d, "%s-t%d" % (pfx, k), fin)
+        clips += c
+        inner += '<g transform="translate(%s 0)">%s</g>' % (f(cx), b)
+        cx += wd + G + (12 if fin != parts[-1][1] else 0)
+    # Clip paths are in the word's own units; a group shift outside the clip keeps them lined up.
+    return clips, placed(x, base, s, inner)
+
+
+def card_lightbar():
+    w, h, pfx = CARD_W, CARD_H, "lb"
+    fd, under, over = card_frame(w, h, pfx)
+    cd, ttl = title("LIGHTBAR", 50, 118, 0.46, pfx)
+    # The light bar from the Lightbar logo, top right, with its red/blue wash.
+    bar_w = 330
+    s = bar_w / (lb.BAR_X1 - lb.BAR_X0 + SLANT * (lb.BAR_Y1 - lb.BAR_Y0))
+    lcy = (lb.BAR_Y0 + lb.BAR_Y1) / 2
+    cx, cy = w - 200, 112
+    tx = cx - s * ((lb.BAR_X0 + lb.BAR_X1) / 2 + SLANT * (-lcy))
+    ty = cy - s * lcy
+    ld, lbody = lb.light_bar("cardlb")
+    washes = (glow("lb-red", lb.RED["wash"], 0.5) + glow("lb-blue", lb.BLUE["wash"], 0.55))
+    wash = ""
+    for side, x, vals in (("red", cx - 120, "1;0.4;1"), ("blue", cx + 120, "0.4;1;0.4")):
+        wash += ('<ellipse cx="%s" cy="%s" rx="230" ry="170" fill="url(#lb-%s)">%s</ellipse>'
+                 % (f(x), f(cy + 10), side, lb.anim("opacity", vals)))
+    bar = '<g filter="url(#f-shadow)"><g transform="translate(%s %s) scale(%s) skewX(-%s)">%s</g></g>' % (
+        f(tx), f(ty), f(s), f(SKEW), lbody)
+    text = text_lines(52, 178, ["Emergency lights and siren in stages.", "Tap for lights, again for the siren,",
+                                "again for off. One Luau script."])
+    tags = pills(56, 318, [("v1.2.0", True), ("LUAU", False)])
+    defs = base_defs() + fd + cd + ld + washes
+    body = [under, wash, '<rect width="%d" height="%d" fill="%s" opacity="0.35"/>' % (w, h, INK), bar, ttl, text, tags, over]
+    return svg(w, h, defs, "\n".join(body), "Lightbar: emergency lights and siren in stages")
+
+
+def card_nofilter():
+    w, h, pfx = CARD_W, CARD_H, "nf"
+    fd, under, over = card_frame(w, h, pfx)
+    cd, ttl = title("NO FILTER", 50, 118, 0.46, pfx)
+    # The real comparison shot: the game's look on the left, No Filter on the right, split by a leaning pink line.
+    sx, sy, sw, sh = 452, 170, 320, 180
+    lean = 20
+    mid = sx + sw / 2
+    shots = ('<clipPath id="nf-scr"><rect x="%s" y="%s" width="%s" height="%s" rx="14"/></clipPath>'
+             '<clipPath id="nf-left"><path d="M%s,%s L%s,%s L%s,%s L%s,%s Z"/></clipPath>'
+             % (sx, sy, sw, sh, sx - 10, sy + sh + 10, mid - lean, sy + sh + 10, mid + lean, sy - 10, sx - 10, sy - 10))
+    img = ('<image x="%s" y="%s" width="%s" height="%s" preserveAspectRatio="xMidYMid slice" href="%s"/>')
+    scr = ('<g filter="url(#f-shadow)"><g clip-path="url(#nf-scr)">%s<g clip-path="url(#nf-left)">%s</g></g>'
+           '<path d="M%s,%s L%s,%s" stroke="%s" stroke-width="6"/>'
+           '<rect x="%s" y="%s" width="%s" height="%s" rx="14" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" '
+           'stroke-width="2"/></g>'
+           % (img % (sx, sy, sw, sh, data_uri(HERE + "/nf-clean.jpg")), img % (sx, sy, sw, sh, data_uri(HERE + "/nf-game.jpg")),
+              f(mid - lean), sy + sh + 10, f(mid + lean), sy - 10, PINK, sx, sy, sw, sh))
+    lab = ('<g font-family="%s" font-size="14" font-weight="700" letter-spacing="2">'
+           '<rect x="%s" y="%s" width="62" height="24" rx="5" fill="%s" fill-opacity="0.8"/>'
+           '<text x="%s" y="%s" fill="#D9DCE2" text-anchor="middle">GAME</text>'
+           '<rect x="%s" y="%s" width="104" height="24" rx="5" fill="%s"/>'
+           '<text x="%s" y="%s" fill="%s" text-anchor="middle">NO FILTER</text></g>'
+           % (FONT, sx + 10, sy + sh - 34, INK, sx + 41, sy + sh - 17,
+              sx + sw - 114, sy + sh - 34, PINK, sx + sw - 62, sy + sh - 17, INK))
+    text = text_lines(52, 178, ["Takes GTA VI's screen filters off:", "the dark vignette and the", "yellow-green tint."])
+    tags = pills(56, 318, [("v1.1.0", True), ("LUAU", False)])
+    defs = base_defs() + fd + cd + shots
+    body = [under, ttl, text, scr, lab, tags, over]
+    return svg(w, h, defs, "\n".join(body), "No Filter: takes GTA VI's screen filters off")
+
+
+def card_viduty(w=1640, h=400):
+    pfx = "vd"
+    fd, under, over = card_frame(w, h, pfx)
+    # The viDuty wordmark on the right, big, with the logo's backdrop light.
+    s = 0.96
+    mark_w = s * (vl.ALL_R - vl.ALL_L)
+    cx = w - 70 - mark_w / 2
+    cy = h / 2 + 4
+    vi_c, vi_b = finished(vl.D_VI, "vd-vi", "pink")
+    du_c, du_b = finished(vl.D_DUTY, "vd-du", "silver")
+    mark = placed(cx - s * (vl.ALL_L + vl.ALL_R) / 2, cy + s * C / 2, s, vi_b + du_b)
+    light_ = (glow("vd-blue", "#2A4CD6", 0.42) + glow("vd-pink", "#C41F80", 0.5) +
+              '<radialGradient id="vd-halo"><stop offset="0" stop-color="#02030A" stop-opacity="0.6"/>'
+              '<stop offset="1" stop-color="#02030A" stop-opacity="0"/></radialGradient>')
+    back = ('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#vd-blue)"/>'
+            '<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#vd-pink)"/>'
+            '<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#vd-halo)"/>'
+            % (f(cx), f(-h * 0.15), f(mark_w * 0.75), f(h * 0.8), f(cx), f(h * 1.15), f(mark_w * 0.75), f(h * 0.75),
+               f(cx), f(cy), f(mark_w * 0.6), f(h * 0.32)))
+    bars = stripes(cx - mark_w / 2 - 210, -10, h + 10, 3, 30, 18, PINK)
+    head = ('<text x="56" y="92" fill="%s" font-family="%s" font-size="20" font-weight="700" letter-spacing="4">'
+            'IN DEVELOPMENT</text>' % (PINK, FONT))
+    big = ('<text x="54" y="150" fill="#F2F3F5" font-family="%s" font-size="44" font-weight="700">'
+           'A police mod for GTA VI</text>' % FONT)
+    text = text_lines(56, 204, ["Traffic stops, pursuits, backup units, K9,",
+                                "arrests and a Dispatch that hands you calls.",
+                                "Built on VISE, one Luau script at a time."], size=25)
+    tags = pills(60, 318, [("SOON", True), ("LUAU", False), ("VISE", False)])
+    defs = base_defs() + fd + vi_c + du_c + light_
+    body = [under, back, bars, mark, head, big, text, tags, over]
+    return svg(w, h, defs, "\n".join(body), "viDuty: a police mod for GTA VI, in development")
+
+
+def divider(w=1600, h=24):
+    # Short leaning bars in the middle, a hairline either side.
+    bw, gap, n = 30, 12, 7
+    total = n * bw + (n - 1) * gap + SLANT * h
+    x0 = (w - total) / 2
+    body = ('<rect x="0" y="%s" width="%s" height="2" fill="#FFFFFF" opacity="0.12"/>'
+            '<rect x="%s" y="%s" width="%s" height="2" fill="#FFFFFF" opacity="0.12"/>'
+            % (f(h / 2 - 1), f(x0 - 30), f(x0 + total + 30), f(h / 2 - 1), f(w - x0 - total - 30)))
+    for k in range(n):
+        a = x0 + k * (bw + gap)
+        op = 1 - abs(k - (n - 1) / 2) / n
+        body += ('<path fill="%s" opacity="%s" d="M%s,%s L%s,%s L%s,0 L%s,0 Z"/>'
+                 % (PINK, f(op), f(a), f(h), f(a + bw), f(h), f(a + bw + SLANT * h), f(a + SLANT * h)))
+    return svg(w, h, "", body, "")
+
+
+def data_uri(path):
+    import base64
+    with open(path, "rb") as fh:
+        return "data:image/jpeg;base64," + base64.b64encode(fh.read()).decode()
+
+
+def write(path, text):
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    write(OUT + "/banner.svg", banner())
+    write(OUT + "/card-lightbar.svg", card_lightbar())
+    write(OUT + "/card-nofilter.svg", card_nofilter())
+    write(OUT + "/card-viduty.svg", card_viduty())
+    write(OUT + "/divider.svg", divider())
+    print("ok")
+
+
+if __name__ == "__main__":
+    main()
