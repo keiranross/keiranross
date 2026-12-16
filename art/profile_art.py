@@ -315,7 +315,7 @@ def text_lines(x, y, lines, size=25, colour="#B7BBC4", lh=35):
     return "".join(out)
 
 
-def pills(x, y, items):
+def pills(x, y, items, colour=None):
     """Small leaning tags; items = [(label, filled)]."""
     out, cx = [], x
     for label, filled in items:
@@ -323,7 +323,7 @@ def pills(x, y, items):
         out.append('<g transform="translate(%s %s) skewX(-%s)"><rect width="%s" height="34" rx="6" fill="%s" %s/>'
                    '<text x="%s" y="23.5" text-anchor="middle" fill="%s" font-family="%s" font-size="17" '
                    'font-weight="700" letter-spacing="1.5">%s</text></g>'
-                   % (f(cx), f(y), f(SKEW), f(wpx), PINK if filled else "none",
+                   % (f(cx), f(y), f(SKEW), f(wpx), (colour or PINK) if filled else "none",
                       "" if filled else 'stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2"',
                       f(wpx / 2), INK if filled else "#D9DCE2", FONT, label))
         cx += wpx + 14
@@ -464,7 +464,7 @@ def card_sorryofficer(w=1640, h=400):
     text = text_lines(56, 204, ["Police stop you for speeding and red lights:",
                                 "pull over for a ticket, or drive off and",
                                 "be wanted. Plus more police on the road."], size=25)
-    tags = pills(60, 318, [("v1.0.0", True), ("LUAU", False), ("VISE", False)])
+    tags = pills(60, 318, [("v1.0.0", True), ("LUAU", False), ("VISE", False)], AMBER)
     defs = base_defs() + fd + c1 + c2 + back
     body = [under, light_, mark, head, big, text, tags, over]
     return svg(w, h, defs, chr(10).join(body), "Sorry Officer!: police pull you over for speeding and red lights")
