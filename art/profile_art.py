@@ -243,8 +243,16 @@ def banner(w=1600, h=460):
 
     # Right side: a livery of leaning bars in pink, the lead one silver, with a hot glow at their foot.
     sx = max(name_r + 90, w - 400)
-    bars = (stripes(sx, -10, h + 10, 1, 26, 0, "url(#g-silver)", fade=False) +
-            stripes(sx + 26 + 22, -10, h + 10, 5, 46, 20, "url(#g-stripe)"))
+    # They pulse like a light bar: pink bright while silver dims, then the other way round, one swap every 1.2 s
+    # (well under the 3-a-second flash limit). A viewer that doesn't animate shows both lit.
+    def pulse(vals, begin="0s"):
+        return ('<animate attributeName="opacity" values="%s" dur="2.4s" begin="%s" repeatCount="indefinite" '
+                'calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>' % (vals, begin))
+    pink_bars = stripes(sx + 26 + 22, -10, h + 10, 5, 46, 20, "url(#g-stripe)")
+    bars = ('<g>%s%s</g>' % (pulse("0.4;1;0.4"), stripes(sx, -10, h + 10, 1, 26, 0, "url(#g-silver)", fade=False)) +
+            '<g>%s%s</g>' % (pulse("1;0.45;1"), pink_bars) +
+            # a soft bloom over the pink bars that swells with them
+            '<g filter="url(#f-soft)" opacity="0.6">%s%s</g>' % (pulse("0.9;0.15;0.9"), pink_bars))
     tag = ('<g transform="translate(%s %s) skewX(-%s)"><rect width="196" height="34" rx="6" fill="%s"/>'
            '<text x="98" y="23.5" text-anchor="middle" fill="%s" font-family="%s" font-size="17" font-weight="700" '
            'letter-spacing="2.5">@KEIRANROSS</text></g>' % (f(left + 32), f(base - s * C - 66), f(SKEW), PINK, INK, FONT))
@@ -254,7 +262,8 @@ def banner(w=1600, h=460):
             '<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#glow-pink)"/>' % (f(w * 0.86), f(h * 1.05), f(w * 0.42), f(h * 0.9)),
             '<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#glow-pink)" opacity="0.55"/>' % (f(left + 200), f(-h * 0.25), f(w * 0.35), f(h * 0.6)),
             bars,
-            '<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#glow-hot)"/>' % (f(sx + 220), f(h + 30), f(300), f(110)),
+            '<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#glow-hot)">%s</ellipse>'
+            % (f(sx + 220), f(h + 30), f(300), f(110), pulse("1;0.35;1")),
             '<rect width="%d" height="%d" fill="url(#g-vig)"/>' % (w, h),
             '<rect width="%d" height="%d" filter="url(#f-grain)"/>' % (w, h),
             tag, name, name_sheen,

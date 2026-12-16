@@ -33,3 +33,7 @@ I make mods for **GTA VI** on [VISE](https://github.com/letilav0/VISE), the open
 </p>
 
 <a href="https://keiranross.com"><img src="assets/card-viduty.svg" width="98.5%" alt="viDuty: a police mod for GTA VI, in development"></a>
+
+<img src="assets/divider.svg" width="100%" alt="">
+
+<img src="assets/contributions.svg" width="100%" alt="My GitHub contributions in the last year">
