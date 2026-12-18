@@ -14,6 +14,8 @@ sys.path.insert(0, "E:/Projects/lightbar/branding")
 import viduty_logo as vl  # noqa: E402
 from viduty_logo import C, W, H, R, r, G, SKEW, SLANT, EDGE, BEVEL, FINISH, f, poly, down, face_grad  # noqa: E402
 import lightbar_logo as lb  # noqa: E402
+sys.path.insert(0, HERE)
+from tags import pills, card_tags  # noqa: E402  (versions come from art/versions.json)
 
 PINK = "#FF4FB0"
 INK = "#0C0C0D"
@@ -315,21 +317,6 @@ def text_lines(x, y, lines, size=25, colour="#B7BBC4", lh=35):
     return "".join(out)
 
 
-def pills(x, y, items, colour=None):
-    """Small leaning tags; items = [(label, filled)]."""
-    out, cx = [], x
-    for label, filled in items:
-        wpx = 22 + len(label) * 12.2
-        out.append('<g transform="translate(%s %s) skewX(-%s)"><rect width="%s" height="34" rx="6" fill="%s" %s/>'
-                   '<text x="%s" y="23.5" text-anchor="middle" fill="%s" font-family="%s" font-size="17" '
-                   'font-weight="700" letter-spacing="1.5">%s</text></g>'
-                   % (f(cx), f(y), f(SKEW), f(wpx), (colour or PINK) if filled else "none",
-                      "" if filled else 'stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2"',
-                      f(wpx / 2), INK if filled else "#D9DCE2", FONT, label))
-        cx += wpx + 14
-    return "".join(out)
-
-
 def title(text, x, base, s, pfx, finish="silver", parts=None):
     """A card title in the heavy letters; parts = [(text, finish)] to mix finishes (e.g. pink vi + silver DUTY)."""
     parts = parts or [(text, finish)]
@@ -365,7 +352,7 @@ def card_lightbar():
         f(tx), f(ty), f(s), f(SKEW), lbody)
     text = text_lines(52, 178, ["Emergency lights and siren in stages.", "Tap for lights, again for the siren,",
                                 "again for off. One Luau script."])
-    tags = pills(56, 318, [("v1.2.0", True), ("LUAU", False)])
+    tags = card_tags("lightbar")
     defs = base_defs() + fd + cd + ld + washes
     body = [under, wash, '<rect width="%d" height="%d" fill="%s" opacity="0.35"/>' % (w, h, INK), bar, ttl, text, tags, over]
     return svg(w, h, defs, "\n".join(body), "Lightbar: emergency lights and siren in stages")
@@ -397,7 +384,7 @@ def card_nofilter():
            % (FONT, sx + 10, sy + sh - 34, INK, sx + 41, sy + sh - 17,
               sx + sw - 114, sy + sh - 34, PINK, sx + sw - 62, sy + sh - 17, INK))
     text = text_lines(52, 178, ["Takes GTA VI's screen filters off:", "the dark vignette and the", "yellow-green tint."])
-    tags = pills(56, 318, [("v1.1.0", True), ("LUAU", False)])
+    tags = card_tags("nofilter")
     defs = base_defs() + fd + cd + shots
     body = [under, ttl, text, scr, lab, tags, over]
     return svg(w, h, defs, "\n".join(body), "No Filter: takes GTA VI's screen filters off")
@@ -464,7 +451,7 @@ def card_sorryofficer(w=1640, h=400):
     text = text_lines(56, 204, ["Police stop you for speeding and red lights:",
                                 "pull over for a ticket, or drive off and",
                                 "be wanted. Plus more police on the road."], size=25)
-    tags = pills(60, 318, [("v1.0.0", True), ("LUAU", False), ("VISE", False)], AMBER)
+    tags = card_tags("sorryofficer")
     defs = base_defs() + fd + c1 + c2 + back
     body = [under, light_, mark, head, big, text, tags, over]
     return svg(w, h, defs, chr(10).join(body), "Sorry Officer!: police pull you over for speeding and red lights")
