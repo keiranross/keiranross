@@ -298,6 +298,25 @@ FINISH["amber"] = {"face": (("0", "#FFE9A8"), ("0.3", "#FFCB45"), ("0.62", "#F5A
                             ("1", "#E99B0A")), "hi": ("#FFF3CC", 0.9), "edge": "#7A4A00"}
 
 
+def h_P(x, w=90.0):
+    y = 40.0  # bottom of the bowl
+    return (poly([(x, 0, 0), (x, -C, 0), (x + w, -C, R), (x + w, -y, R), (x + W, -y, 0), (x + W, 0, 0)]) + " " +
+            poly([(x + W, -(C - H), 0), (x + w - W, -(C - H), r), (x + w - W, -(y + H), r), (x + W, -(y + H), 0)]))
+
+
+def h_M(x, w=118.0):
+    m, j = x + w / 2, 6.0
+    return poly([(x, 0, 0), (x, -C, 0), (x + W + j, -C, 0), (m, -58, 0), (x + w - W - j, -C, 0), (x + w, -C, 0),
+                 (x + w, 0, 0), (x + w - W, 0, 0), (x + w - W, -62, 0), (m, -10, 0), (x + W, -62, 0), (x + W, 0, 0)])
+
+
+HEAVY["P"] = (h_P, 90)
+HEAVY["M"] = (h_M, 118)
+RED, BLUE = "#FF2B2B", "#2B6BFF"
+FINISH["red"] = {"face": (("0", "#FFB4AC"), ("0.3", "#FF5A4E"), ("0.62", "#E8261C"), ("0.88", "#C0140C"),
+                          ("1", "#D61D14")), "hi": ("#FFE1DC", 0.9), "edge": "#6E0A06"}
+
+
 def card_frame(w, h, pfx):
     defs = ('<clipPath id="%s-frame"><rect width="%d" height="%d" rx="26"/></clipPath>' % (pfx, w, h) +
             '<linearGradient id="%s-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#151517"/>'
@@ -457,6 +476,56 @@ def card_sorryofficer(w=1640, h=400):
     return svg(w, h, defs, chr(10).join(body), "Sorry Officer!: police pull you over for speeding and red lights")
 
 
+def heartbeat(x0, x1, y, amp, colour, op, width):
+    """A flat line with one heartbeat in it, centred between x0 and x1 (as on Help Me!'s own page)."""
+    c = (x0 + x1) / 2
+    pts = [(x0, y), (c - 150, y), (c - 120, y - amp * 0.18), (c - 95, y), (c - 60, y), (c - 42, y + amp * 0.22),
+           (c - 18, y - amp), (c + 8, y + amp * 0.55), (c + 26, y), (c + 70, y), (c + 110, y - amp * 0.28),
+           (c + 150, y), (x1, y)]
+    d = "M" + " L".join("%s,%s" % (f(px), f(py)) for px, py in pts)
+    return ('<path d="%s" fill="none" stroke="%s" stroke-opacity="%s" stroke-width="%s" stroke-linejoin="round" '
+            'stroke-linecap="round"/>' % (d, colour, f(op), f(width)))
+
+
+def card_helpme(w=1640, h=400):
+    pfx = "hm"
+    fd, under, over = card_frame(w, h, pfx)
+    # HELP white, ME! emergency red on the right, lit red on one side and blue on the other, a heartbeat behind.
+    s = 0.62
+    d1, w1 = heavy("HELP")
+    d2, w2 = heavy("ME!")
+    gap = 52
+    total = s * (w1 + gap + w2 + SLANT * C)
+    tx = w - 90 - total
+    base = h / 2 + s * C / 2 + 4
+    c1, help_ = finished(d1, "hm-help", "silver")
+    c2, me = finished(d2, "hm-me", "red")
+    mark = placed(tx, base, s, help_) + placed(tx + s * (w1 + gap), base, s, me)
+    mid = base - s * C / 2
+    back = (glow("hm-red", RED, 0.3) + glow("hm-blue", BLUE, 0.3) +
+            '<radialGradient id="hm-halo"><stop offset="0" stop-color="#000" stop-opacity="0.55"/>'
+            '<stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>')
+    pulse = "1;0.45;1"
+    light_ = ('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#hm-red)">%s</ellipse>'
+              '<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#hm-blue)">%s</ellipse>'
+              % (f(tx + total * 0.15), f(mid), f(total * 0.6), f(h * 0.8), lb.anim("opacity", pulse),
+                 f(tx + total * 0.95), f(mid), f(total * 0.6), f(h * 0.8), lb.anim("opacity", "0.45;1;0.45")))
+    beat = heartbeat(tx - 260, w + 10, mid, 70, RED, 0.35, 5)
+    halo = ('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#hm-halo)"/>'
+            % (f(tx + total / 2), f(mid), f(total * 0.6), f(h * 0.3)))
+    head = ('<text x="56" y="92" fill="%s" font-family="%s" font-size="20" font-weight="700" letter-spacing="4">'
+            'OUT NOW</text>' % (RED, FONT))
+    big = ('<text x="54" y="150" fill="#F2F3F5" font-family="%s" font-size="44" font-weight="700">'
+           'Call 911 from the phone</text>' % FONT)
+    text = text_lines(56, 204, ["Police, fire or an ambulance come to you",
+                                "and deal with what's going on.",
+                                "One Luau script for VISE."], size=25)
+    tags = card_tags("helpme")
+    defs = base_defs() + fd + c1 + c2 + back
+    body = [under, light_, beat, halo, mark, head, big, text, tags, over]
+    return svg(w, h, defs, chr(10).join(body), "Help Me!: call 911 from the phone, and police, fire or EMS come")
+
+
 def divider(w=1600, h=24):
     # Short leaning bars in the middle, a hairline either side.
     bw, gap, n = 30, 12, 7
@@ -491,6 +560,7 @@ def main():
     write(OUT + "/card-nofilter.svg", card_nofilter())
     write(OUT + "/card-viduty.svg", card_viduty())
     write(OUT + "/card-sorryofficer.svg", card_sorryofficer())
+    write(OUT + "/card-helpme.svg", card_helpme())
     write(OUT + "/divider.svg", divider())
     print("ok")
 

@@ -11,7 +11,7 @@
 I make mods for **GTA VI** on [VISE](https://github.com/letilav0/VISE), the open script extender: small Luau scripts that change one thing and do it well, plus fixes and features for VISE itself.
 
 - 🚨 **Now building** viDuty, a full police mod: traffic stops, pursuits, backup, K9 and Dispatch calls
-- 🔦 **Out now** Lightbar, No Filter and Sorry Officer! (below), one Luau script each
+- 🔦 **Out now** Lightbar, No Filter, Sorry Officer! and Help Me! (below), one Luau script each
 - 🧩 **Upstream** pull requests to VISE: game UI, natives and fixes the mods need
 - 🛠️ **Toolbox** Luau, C++, Python, Ghidra and Blender
 
@@ -37,6 +37,13 @@ I make mods for **GTA VI** on [VISE](https://github.com/letilav0/VISE), the open
 <p>
   <a href="https://github.com/keiranross/SorryOfficer/releases/latest"><img alt="Sorry Officer! release" src="https://img.shields.io/github/v/release/keiranross/SorryOfficer?style=flat-square&label=sorry%20officer!&labelColor=0C0C0D&color=FFB81C"></a>
   <a href="https://github.com/keiranross/SorryOfficer/releases"><img alt="Sorry Officer! downloads" src="https://img.shields.io/github/downloads/keiranross/SorryOfficer/total?style=flat-square&label=downloads&labelColor=0C0C0D&color=2B2B30"></a>
+</p>
+
+<a href="https://github.com/keiranross/HelpMe"><img src="assets/card-helpme.svg" width="98.5%" alt="Help Me!: call 911 from the phone, and police, fire or EMS come"></a>
+
+<p>
+  <a href="https://github.com/keiranross/HelpMe/releases/latest"><img alt="Help Me! release" src="https://img.shields.io/github/v/release/keiranross/HelpMe?style=flat-square&label=help%20me!&labelColor=0C0C0D&color=FF2B2B"></a>
+  <a href="https://github.com/keiranross/HelpMe/releases"><img alt="Help Me! downloads" src="https://img.shields.io/github/downloads/keiranross/HelpMe/total?style=flat-square&label=downloads&labelColor=0C0C0D&color=2B2B30"></a>
 </p>
 
 <a href="https://keiranross.com"><img src="assets/card-viduty.svg" width="98.5%" alt="viDuty: a police mod for GTA VI, in development"></a>
