@@ -32,16 +32,15 @@ I make mods for **GTA VI** on [VISE](https://github.com/letilav0/VISE), the open
   <a href="https://github.com/keiranross/nofilter/releases"><img alt="No Filter downloads" src="https://img.shields.io/github/downloads/keiranross/nofilter/total?style=flat-square&label=downloads&labelColor=0C0C0D&color=2B2B30"></a>
 </p>
 
-<a href="https://github.com/keiranross/SorryOfficer"><img src="assets/card-sorryofficer.svg" width="98.5%" alt="Sorry Officer!: police pull you over for speeding and red lights"></a>
+<p>
+  <a href="https://github.com/keiranross/SorryOfficer"><img src="assets/card-sorryofficer.svg" width="49%" alt="Sorry Officer!: police pull you over for speeding and red lights"></a>
+  <a href="https://github.com/keiranross/HelpMe"><img src="assets/card-helpme.svg" width="49%" alt="Help Me!: call 911 from the phone, and police, fire or EMS come"></a>
+</p>
 
 <p>
   <a href="https://github.com/keiranross/SorryOfficer/releases/latest"><img alt="Sorry Officer! release" src="https://img.shields.io/github/v/release/keiranross/SorryOfficer?style=flat-square&label=sorry%20officer!&labelColor=0C0C0D&color=FFB81C"></a>
   <a href="https://github.com/keiranross/SorryOfficer/releases"><img alt="Sorry Officer! downloads" src="https://img.shields.io/github/downloads/keiranross/SorryOfficer/total?style=flat-square&label=downloads&labelColor=0C0C0D&color=2B2B30"></a>
-</p>
-
-<a href="https://github.com/keiranross/HelpMe"><img src="assets/card-helpme.svg" width="98.5%" alt="Help Me!: call 911 from the phone, and police, fire or EMS come"></a>
-
-<p>
+  &nbsp;&nbsp;
   <a href="https://github.com/keiranross/HelpMe/releases/latest"><img alt="Help Me! release" src="https://img.shields.io/github/v/release/keiranross/HelpMe?style=flat-square&label=help%20me!&labelColor=0C0C0D&color=FF2B2B"></a>
   <a href="https://github.com/keiranross/HelpMe/releases"><img alt="Help Me! downloads" src="https://img.shields.io/github/downloads/keiranross/HelpMe/total?style=flat-square&label=downloads&labelColor=0C0C0D&color=2B2B30"></a>
 </p>

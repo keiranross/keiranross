@@ -23,9 +23,9 @@ CARDS = {
                  "after": ["LUAU"], "colour": PINK},
     "nofilter": {"svg": "card-nofilter.svg", "repo": "keiranross/nofilter", "x": 56, "y": 318,
                  "after": ["LUAU"], "colour": PINK},
-    "sorryofficer": {"svg": "card-sorryofficer.svg", "repo": "keiranross/SorryOfficer", "x": 60, "y": 318,
+    "sorryofficer": {"svg": "card-sorryofficer.svg", "repo": "keiranross/SorryOfficer", "x": 56, "y": 318,
                      "after": ["LUAU", "VISE"], "colour": AMBER},
-    "helpme": {"svg": "card-helpme.svg", "repo": "keiranross/HelpMe", "x": 60, "y": 318,
+    "helpme": {"svg": "card-helpme.svg", "repo": "keiranross/HelpMe", "x": 56, "y": 318,
                "after": ["LUAU", "VISE"], "colour": RED},
 }
 START, END = "<!--tags-->", "<!--/tags-->"

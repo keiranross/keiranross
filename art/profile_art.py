@@ -526,6 +526,47 @@ def card_helpme(w=1640, h=400):
     return svg(w, h, defs, chr(10).join(body), "Help Me!: call 911 from the phone, and police, fire or EMS come")
 
 
+def card_sorryofficer_small():
+    w, h, pfx = CARD_W, CARD_H, "so"
+    fd, under, over = card_frame(w, h, pfx)
+    cd, ttl = title("", 50, 118, 0.46, pfx, parts=[("SORRY ", "silver"), ("OFFICER!", "amber")])
+    # Amber and blue light washing in from the right, pulsing like a patrol car behind you.
+    washes = glow("so-amber", AMBER, 0.42) + glow("so-blue", BLUE, 0.4)
+    wash = ""
+    for side, x, y, vals in (("amber", w - 230, h * 0.62, "1;0.4;1"), ("blue", w - 40, h * 0.45, "0.4;1;0.4")):
+        wash += ('<ellipse cx="%s" cy="%s" rx="260" ry="200" fill="url(#so-%s)">%s</ellipse>'
+                 % (f(x), f(y), side, lb.anim("opacity", vals)))
+    text = text_lines(52, 178, ["Police stop you for speeding and", "red lights: pull over for a ticket,",
+                                "or drive off and be wanted."])
+    tags = card_tags("sorryofficer")
+    defs = base_defs() + fd + cd + washes
+    body = [under, wash,
+            '<rect width="%d" height="%d" fill="%s" opacity="0.3"/>' % (w, h, INK), ttl, text, tags, over]
+    return svg(w, h, defs, chr(10).join(body), "Sorry Officer!: police pull you over for speeding and red lights")
+
+
+def card_helpme_small():
+    w, h, pfx = CARD_W, CARD_H, "hm"
+    fd, under, over = card_frame(w, h, pfx)
+    cd, ttl = title("", 50, 118, 0.46, pfx, parts=[("HELP ", "silver"), ("ME!", "red")])
+    washes = glow("hm-red", RED, 0.4) + glow("hm-blue", BLUE, 0.4)
+    wash = ""
+    for side, x, vals in (("red", w - 300, "1;0.45;1"), ("blue", w - 60, "0.45;1;0.45")):
+        wash += ('<ellipse cx="%s" cy="%s" rx="250" ry="200" fill="url(#hm-%s)">%s</ellipse>'
+                 % (f(x), f(h * 0.62), side, lb.anim("opacity", vals)))
+    beat = heartbeat(440, w + 10, 262, 62, "url(#hm-beat)", 0.8, 5)
+    washes += ('<linearGradient id="hm-beat" gradientUnits="userSpaceOnUse" x1="440" y1="0" x2="600" y2="0">'
+               '<stop offset="0" stop-color="%s" stop-opacity="0"/><stop offset="1" stop-color="%s"/>'
+               '</linearGradient>' % (RED, RED))
+    text = text_lines(52, 178, ["Call 911 from the phone: police,", "fire or an ambulance come to you",
+                                "and deal with what's going on."])
+    tags = card_tags("helpme")
+    defs = base_defs() + fd + cd + washes
+    body = [under, wash, '<rect width="%d" height="%d" fill="%s" opacity="0.3"/>' % (w, h, INK), beat, ttl, text,
+            tags, over]
+    return svg(w, h, defs, chr(10).join(body), "Help Me!: call 911 from the phone, and police, fire or EMS come")
+
+
 def divider(w=1600, h=24):
     # Short leaning bars in the middle, a hairline either side.
     bw, gap, n = 30, 12, 7
@@ -559,8 +600,8 @@ def main():
     write(OUT + "/card-lightbar.svg", card_lightbar())
     write(OUT + "/card-nofilter.svg", card_nofilter())
     write(OUT + "/card-viduty.svg", card_viduty())
-    write(OUT + "/card-sorryofficer.svg", card_sorryofficer())
-    write(OUT + "/card-helpme.svg", card_helpme())
+    write(OUT + "/card-sorryofficer.svg", card_sorryofficer_small())
+    write(OUT + "/card-helpme.svg", card_helpme_small())
     write(OUT + "/divider.svg", divider())
     print("ok")
 
