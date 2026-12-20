@@ -313,6 +313,9 @@ def h_M(x, w=118.0):
 HEAVY["P"] = (h_P, 90)
 HEAVY["M"] = (h_M, 118)
 RED, BLUE = "#FF2B2B", "#2B6BFF"
+LEATHER = "#C8772E"
+FINISH["leather"] = {"face": (("0", "#FFD9A6"), ("0.3", "#E9A25A"), ("0.62", "#C8772E"), ("0.88", "#9C5520"),
+                              ("1", "#B66A2A")), "hi": ("#FFE8C4", 0.9), "edge": "#4A2408"}
 FINISH["red"] = {"face": (("0", "#FFB4AC"), ("0.3", "#FF5A4E"), ("0.62", "#E8261C"), ("0.88", "#C0140C"),
                           ("1", "#D61D14")), "hi": ("#FFE1DC", 0.9), "edge": "#6E0A06"}
 
@@ -567,6 +570,65 @@ def card_helpme_small():
     return svg(w, h, defs, chr(10).join(body), "Help Me!: call 911 from the phone, and police, fire or EMS come")
 
 
+def horse_mark(x, height, pfx):
+    """The horse-head icon (game-icons.net "horse-head" by Delapouite, CC BY 3.0) as one more letter in the leather
+    finish, as on Ofhorse's own page. Letter space: baseline 0. Returns (defs, body, width)."""
+    import re
+    src = open(HERE + "/gi_horse_head.svg", encoding="utf-8").read()
+    d = " ".join(m.group(2) for m in re.finditer(r'<path( fill="[^"]*")? d="([^"]+)"', src)
+                 if m.group(2) != "M0 0h512v512H0z")
+    vw = vh = 512
+    k = height / vh
+    t = "translate(%s %s) scale(%s)" % (f(x), f(-height), f(k))
+    fi = FINISH["leather"]
+    stops = "".join('<stop offset="%s" stop-color="%s"/>' % st for st in fi["face"])
+    defs = ('<linearGradient id="%s-ig" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="%s">%s'
+            '</linearGradient><clipPath id="%s-ic"><path fill-rule="evenodd" transform="%s" d="%s"/></clipPath>'
+            % (pfx, f(vh), stops, pfx, t, d))
+    body = ('<!-- Horse: horse-head by Delapouite, game-icons.net, CC BY 3.0 -->'
+            '<path fill="%s" fill-rule="evenodd" transform="%s %s" d="%s"/>' % (fi["edge"], vl.down(vl.EDGE), t, d) +
+            '<g clip-path="url(#%s-ic)"><path fill="%s" opacity="%s" fill-rule="evenodd" transform="%s" d="%s"/>'
+            '<path fill="url(#%s-ig)" fill-rule="evenodd" transform="%s %s" d="%s"/></g>'
+            % (pfx, fi["hi"][0], f(fi["hi"][1]), t, d, pfx, vl.down(vl.BEVEL), t, d))
+    return defs, body, vw * k
+
+
+def card_ofhorse(w=1640, h=400):
+    pfx = "oh"
+    fd, under, over = card_frame(w, h, pfx)
+    # OF silver + HORSE leather + the horse head, on the right, with a warm leather glow.
+    s = 0.78
+    d1, w1 = heavy("OF")
+    d2, w2 = heavy("HORSE")
+    mark_h, mark_gap = C * 1.22, 26
+    md, mbody, mw = horse_mark(w2 + mark_gap, mark_h, pfx)
+    total = s * (w1 + G + w2 + mark_gap + mw + SLANT * C)
+    tx = w - 80 - total
+    base = h / 2 + s * C / 2 + 4
+    c1, of = finished(d1, "oh-of", "silver")
+    c2, hrs = finished(d2, "oh-horse", "leather")
+    mark = placed(tx, base, s, of) + placed(tx + s * (w1 + G), base, s, hrs + mbody)
+    mid = base - s * C / 2
+    back = (glow("oh-glow", LEATHER, 0.3) +
+            '<radialGradient id="oh-halo"><stop offset="0" stop-color="#000" stop-opacity="0.5"/>'
+            '<stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>')
+    light_ = ('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#oh-glow)"/>'
+              '<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#oh-halo)"/>'
+              % (f(tx + total * 0.6), f(mid), f(total * 0.8), f(h * 0.85),
+                 f(tx + total / 2), f(mid), f(total * 0.6), f(h * 0.3)))
+    head = ('<text x="56" y="92" fill="%s" font-family="%s" font-size="20" font-weight="700" letter-spacing="4">'
+            'OUT NOW</text>' % (LEATHER, FONT))
+    big = ('<text x="54" y="150" fill="#F2F3F5" font-family="%s" font-size="44" font-weight="700">'
+           'Can you ride horses? Ofhorse.</text>' % FONT)
+    text = text_lines(56, 204, ["Call a horse, get on, walk, trot and gallop",
+                                "on the game's own saddle, with reins.",
+                                "Horsepower: 1. Horses harmed: 0."], size=25)
+    tags = card_tags("ofhorse")
+    defs = base_defs() + fd + c1 + c2 + md + back
+    body = [under, light_, mark, head, big, text, tags, over]
+    return svg(w, h, defs, chr(10).join(body), "Ofhorse: ride the game's own horses in GTA VI")
+
+
 def divider(w=1600, h=24):
     # Short leaning bars in the middle, a hairline either side.
     bw, gap, n = 30, 12, 7
@@ -602,6 +664,7 @@ def main():
     write(OUT + "/card-viduty.svg", card_viduty())
     write(OUT + "/card-sorryofficer.svg", card_sorryofficer_small())
     write(OUT + "/card-helpme.svg", card_helpme_small())
+    write(OUT + "/card-ofhorse.svg", card_ofhorse())
     write(OUT + "/divider.svg", divider())
     print("ok")
 

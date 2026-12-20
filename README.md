@@ -11,7 +11,7 @@
 I make mods for **GTA VI** on [VISE](https://github.com/letilav0/VISE), the open script extender: small Luau scripts that change one thing and do it well, plus fixes and features for VISE itself.
 
 - 🚨 **Now building** viDuty, a full police mod: traffic stops, pursuits, backup, K9 and Dispatch calls
-- 🔦 **Out now** Lightbar, No Filter, Sorry Officer! and Help Me! (below), one Luau script each
+- 🔦 **Out now** Lightbar, No Filter, Sorry Officer!, Help Me! and Ofhorse (below), one Luau script each
 - 🧩 **Upstream** pull requests to VISE: game UI, natives and fixes the mods need
 - 🛠️ **Toolbox** Luau, C++, Python, Ghidra and Blender
 
@@ -43,6 +43,13 @@ I make mods for **GTA VI** on [VISE](https://github.com/letilav0/VISE), the open
   &nbsp;&nbsp;
   <a href="https://github.com/keiranross/HelpMe/releases/latest"><img alt="Help Me! release" src="https://img.shields.io/github/v/release/keiranross/HelpMe?style=flat-square&label=help%20me!&labelColor=0C0C0D&color=FF2B2B"></a>
   <a href="https://github.com/keiranross/HelpMe/releases"><img alt="Help Me! downloads" src="https://img.shields.io/github/downloads/keiranross/HelpMe/total?style=flat-square&label=downloads&labelColor=0C0C0D&color=2B2B30"></a>
+</p>
+
+<a href="https://github.com/keiranross/Ofhorse"><img src="assets/card-ofhorse.svg" width="98.5%" alt="Ofhorse: ride the game's own horses in GTA VI"></a>
+
+<p>
+  <a href="https://github.com/keiranross/Ofhorse/releases/latest"><img alt="Ofhorse release" src="https://img.shields.io/github/v/release/keiranross/Ofhorse?style=flat-square&label=ofhorse&labelColor=0C0C0D&color=C8772E"></a>
+  <a href="https://github.com/keiranross/Ofhorse/releases"><img alt="Ofhorse downloads" src="https://img.shields.io/github/downloads/keiranross/Ofhorse/total?style=flat-square&label=downloads&labelColor=0C0C0D&color=2B2B30"></a>
 </p>
 
 <a href="https://keiranross.com"><img src="assets/card-viduty.svg" width="98.5%" alt="viDuty: a police mod for GTA VI, in development"></a>

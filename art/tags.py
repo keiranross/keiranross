@@ -14,6 +14,7 @@ PINK = "#FF4FB0"
 INK = "#0C0C0D"
 AMBER = "#FFB81C"
 RED = "#FF2B2B"
+LEATHER = "#C8772E"
 FONT = "Bahnschrift, 'DIN Alternate', 'Barlow Semi Condensed', 'Segoe UI', Arial, sans-serif"
 
 # Each card with a version tag: its picture, the repo whose latest release names the version, where the tags sit,
@@ -27,6 +28,8 @@ CARDS = {
                      "after": ["LUAU", "VISE"], "colour": AMBER},
     "helpme": {"svg": "card-helpme.svg", "repo": "keiranross/HelpMe", "x": 56, "y": 318,
                "after": ["LUAU", "VISE"], "colour": RED},
+    "ofhorse": {"svg": "card-ofhorse.svg", "repo": "keiranross/Ofhorse", "x": 60, "y": 318,
+                "after": ["LUAU", "VISE"], "colour": LEATHER},
 }
 START, END = "<!--tags-->", "<!--/tags-->"
 
